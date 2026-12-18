@@ -145,9 +145,8 @@ export const KitBuilderSection: React.FC<KitBuilderSectionProps> = ({
               <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
                 Escolha <strong className="text-white">Cotton</strong> ou{' '}
                 <strong className="text-white">Microfibra</strong>, defina a quantidade de cada cor
-                (<strong className="text-white">Branco, Preto e Azul Escuro</strong>) e receba suas
-                cuecas dobradas em <strong className="text-sky-200">pacote fechado</strong> (sem
-                caixa).
+                (<strong className="text-white">Branco, Preto e Azul Escuro</strong>) e receba em{' '}
+                <strong className="text-sky-200">pacote fechado</strong> (sem caixa).
               </p>
             </div>
 

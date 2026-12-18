@@ -185,8 +185,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <div className="flex items-center gap-2 border-b border-white/12 bg-slate-950/35 px-5 py-2.5 text-[11px] text-slate-300">
               <Package className="h-3.5 w-3.5 shrink-0 text-sky-200" />
               <span>
-                Cuecas dobradas em <strong className="text-white">pacote fechado</strong> (sem
-                caixa). O número do pedido é gerado ao enviar no WhatsApp.
+                Enviadas em <strong className="text-white">pacote fechado</strong> (sem caixa). O
+                número do pedido é gerado ao enviar no WhatsApp.
               </span>
             </div>
           )}

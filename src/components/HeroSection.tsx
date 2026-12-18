@@ -10,6 +10,7 @@ import {
   Truck,
 } from 'lucide-react'
 import {
+  assetUrl,
   AVAILABLE_COLORS,
   calculatePackPricing,
   formatBRL,
@@ -39,39 +40,39 @@ const HERO_PREVIEWS: {
   {
     key: 'kit3',
     label: 'Pacote 3 un',
-    image: '/images/kit-3-pacote.jpg',
-    caption: 'Kit 3 Dobradas em Pacote Fechado — R$ 49,90',
+    image: assetUrl('images/kit-3-pacote.jpg'),
+    caption: 'Kit 3 em Pacote Fechado — R$ 49,90',
   },
   {
     key: 'kit6',
     label: 'Pacote 6 un',
-    image: '/images/kit-6-pacote.jpg',
-    caption: 'Kit 6 Dobradas em Pacote Fechado — R$ 89,90',
+    image: assetUrl('images/kit-6-pacote.jpg'),
+    caption: 'Kit 6 em Pacote Fechado — R$ 89,90',
   },
   {
     key: 'kit12',
     label: 'Pacote 12 un',
-    image: '/images/kit-12-pacote.jpg',
-    caption: 'Kit 12 Dobradas em Pacote Fechado — R$ 169,90 (R$ 14,16/un)',
+    image: assetUrl('images/kit-12-pacote.jpg'),
+    caption: 'Kit 12 em Pacote Fechado — R$ 169,90 (R$ 14,16/un)',
   },
   {
     key: 'branco',
     label: 'Branco',
-    image: '/images/cueca-branco.jpg',
+    image: assetUrl('images/cueca-branco.jpg'),
     caption: 'Modelo Basic For Man Branco — Unidade R$ 16,90',
     isLight: true,
   },
   {
     key: 'preto',
     label: 'Preto',
-    image: '/images/cueca-preto.jpg',
+    image: assetUrl('images/cueca-preto.jpg'),
     caption: 'Modelo Basic For Man Preto — Unidade R$ 16,90',
     isLight: true,
   },
   {
     key: 'azul',
     label: 'Azul Escuro',
-    image: '/images/cueca-azul-escuro.jpg',
+    image: assetUrl('images/cueca-azul-escuro.jpg'),
     caption: 'Modelo Basic For Man Azul Escuro — Unidade R$ 16,90',
     isLight: true,
   },
@@ -115,9 +116,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <h1 className="font-display text-4xl leading-[1.03] font-semibold tracking-tight text-white sm:text-5xl lg:text-[60px]">
-              Cuecas dobradas em{' '}
+              Cuecas em{' '}
               <span className="bg-gradient-to-r from-white via-sky-200 to-amber-100 bg-clip-text text-transparent">
-                pacotes de 3, 6, 12
+                kits de 3, 6, 12
               </span>{' '}
               ou unidades.
             </h1>
@@ -262,7 +263,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-[10px] font-semibold tracking-wider text-slate-200/85 uppercase">
-                          Cuecas dobradas em pacote fechado • Cotton ou Microfibra
+                          Pacote Fechado • Cotton ou Microfibra
                         </p>
                         <p className="mt-0.5 text-sm font-semibold text-white">
                           {currentPreview.caption}
@@ -340,7 +341,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <p className="mt-2 text-[11px] text-slate-300/85">
                       {pack === 1
                         ? 'R$ 16,90 por unidade avulsa'
-                        : `${formatBRL(pricing.unitPrice)} por cueca dobrada`}
+                        : `${formatBRL(pricing.unitPrice)} por cueca`}
                     </p>
                   </LiquidSurface>
                 </button>

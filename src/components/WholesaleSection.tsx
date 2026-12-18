@@ -35,8 +35,8 @@ export const WholesaleSection: React.FC<WholesaleSectionProps> = ({
               Pacotes Fechados para Varejo e Atacado
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
-              Todas as cuecas vão dobradas em <strong className="text-white">pacotes fechados</strong>{' '}
-              (sem caixa), nos materiais <strong className="text-white">Cotton</strong> ou{' '}
+              Todos os kits vão em <strong className="text-white">pacotes fechados</strong> (sem
+              caixa), nos materiais <strong className="text-white">Cotton</strong> ou{' '}
               <strong className="text-white">Microfibra</strong>, nas cores{' '}
               <strong className="text-white">Branco, Preto e Azul Escuro</strong> e tamanhos{' '}
               <strong className="text-white">P, M, G, GG</strong> (Plus Size sob encomenda).
@@ -83,7 +83,7 @@ export const WholesaleSection: React.FC<WholesaleSectionProps> = ({
                     {PACK_LABELS[pack].short}
                   </span>
                   <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                    {pack} unidades dobradas
+                    {pack} unidades
                   </span>
                 </div>
 
@@ -102,7 +102,7 @@ export const WholesaleSection: React.FC<WholesaleSectionProps> = ({
                 <ul className="mt-5 space-y-2.5 border-t border-white/12 pt-5 text-xs text-slate-200">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />
-                    <span>Pacote fechado com cuecas dobradas (sem caixa)</span>
+                    <span>Pacote fechado (sem caixa)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />

@@ -79,7 +79,7 @@ export function formatOrderMessage(order: SavedOrder): string {
     `Cliente: ${order.customerName}`,
     `WhatsApp: ${order.customerPhone}`,
     ``,
-    `*ITENS (Cuecas dobradas em pacote fechado):*`,
+    `*ITENS DO PEDIDO (Pacote fechado):*`,
     ...order.items.map(
       (i) =>
         `• ${i.quantity}x ${i.productName} | ${PACK_LABELS[i.packSize].short} | Tecido: ${i.material} | Cor: ${i.color} | Tam: ${i.size} — ${formatBRL(i.packPrice * i.quantity)}${i.customSummary ? ` (${i.customSummary})` : ''}`

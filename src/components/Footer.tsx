@@ -25,8 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenOrderLookup }) => {
               <p className="mt-4 max-w-sm text-xs leading-relaxed text-slate-300">
                 Cuecas Boxer Basic em <strong>Cotton</strong> e <strong>Microfibra</strong> nas cores
                 Branco, Preto e Azul Escuro, nos tamanhos P, M, G e GG (Plus Size sob encomenda).
-                Enviadas dobradas em <strong>pacotes fechados</strong> (sem caixa) no varejo e
-                atacado.
+                Enviadas em <strong>pacotes fechados</strong> (sem caixa) no varejo e atacado.
               </p>
 
               <button
