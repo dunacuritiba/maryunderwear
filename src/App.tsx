@@ -25,6 +25,7 @@ import {
   KIT_PACKAGE_IMAGES,
   PACK_LABELS,
   PACK_SIZES,
+  PRICE_BY_PACK,
   PRODUCTS,
 } from './data/products'
 import {
@@ -117,7 +118,7 @@ export function App() {
     showToast(
       nextMode === 'atacado'
         ? 'Modo Atacado ativado — Pacotes fechados de 3, 6 e 12 unidades!'
-        : 'Modo Varejo ativado — Unidade R$ 16,90 ou Pacotes de 3, 6 e 12!'
+        : `Modo Varejo ativado — Unidade ${PRICE_BY_PACK[1].formattedPackPrice} ou Pacotes de 3, 6 e 12!`
     )
   }
 

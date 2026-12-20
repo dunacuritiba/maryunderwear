@@ -1,5 +1,6 @@
 import React from 'react'
 import { MessageCircle, Search } from 'lucide-react'
+import { PRICE_TABLE_ROWS } from '../data/products'
 import { buildWhatsAppSupportUrl, WHATSAPP_DISPLAY } from '../utils/whatsapp'
 import { LiquidSurface } from './ui/LiquidGlassUI'
 
@@ -41,26 +42,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenOrderLookup }) => {
             <div className="space-y-2.5 text-xs md:col-span-3">
               <h4 className="font-bold tracking-wider text-white uppercase">Tabela Oficial</h4>
               <ul className="space-y-2 text-slate-300">
-                <li>
-                  <a href="#catalogo" className="hover:text-white">
-                    Unidade Avulsa — R$ 16,90
-                  </a>
-                </li>
-                <li>
-                  <a href="#catalogo" className="hover:text-white">
-                    Kit 3 (Pacote Fechado) — R$ 39,90
-                  </a>
-                </li>
-                <li>
-                  <a href="#catalogo" className="hover:text-white">
-                    Kit 6 (Pacote Fechado) — R$ 69,90
-                  </a>
-                </li>
-                <li>
-                  <a href="#catalogo" className="hover:text-white">
-                    Kit 12 (Pacote Fechado) — R$ 89,90
-                  </a>
-                </li>
+                {PRICE_TABLE_ROWS.map((row) => (
+                  <li key={row.packSize}>
+                    <a href="#catalogo" className="hover:text-white">
+                      {row.fullLabel} — {row.formattedPackPrice}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 

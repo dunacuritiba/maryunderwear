@@ -1,5 +1,6 @@
 import React from 'react'
 import { Building2, Search, ShoppingBag, Sparkles, User } from 'lucide-react'
+import { PRICE_BY_PACK } from '../data/products'
 import { SaleMode } from '../types/store'
 import { LiquidSurface } from './ui/LiquidGlassUI'
 
@@ -141,17 +142,22 @@ export const Navbar: React.FC<NavbarProps> = ({
             {saleMode === 'varejo' ? (
               <span>
                 <strong className="text-white">Tabela Oficial:</strong> Unidade{' '}
-                <strong className="text-sky-200">R$ 16,90</strong> • Kit 3{' '}
-                <strong className="text-sky-200">R$ 39,90</strong> • Kit 6{' '}
-                <strong className="text-sky-200">R$ 69,90</strong> • Kit 12{' '}
-                <strong className="text-sky-200">R$ 89,90</strong>
+                <strong className="text-sky-200">{PRICE_BY_PACK[1].formattedPackPrice}</strong> •
+                Kit 3{' '}
+                <strong className="text-sky-200">{PRICE_BY_PACK[3].formattedPackPrice}</strong> •
+                Kit 6{' '}
+                <strong className="text-sky-200">{PRICE_BY_PACK[6].formattedPackPrice}</strong> •
+                Kit 12{' '}
+                <strong className="text-sky-200">{PRICE_BY_PACK[12].formattedPackPrice}</strong>
               </span>
             ) : (
               <span>
                 <strong className="text-amber-200">Modo Atacado:</strong> Pacotes fechados de 3, 6 e
                 12 unidades • Kit 12 por{' '}
-                <strong className="text-amber-200">R$ 89,90 (R$ 7,49/un)</strong> • Plus Size sob
-                encomenda
+                <strong className="text-amber-200">
+                  {PRICE_BY_PACK[12].formattedPackPrice} ({PRICE_BY_PACK[12].formattedUnitPrice}/un)
+                </strong>{' '}
+                • Plus Size sob encomenda
               </span>
             )}
           </div>

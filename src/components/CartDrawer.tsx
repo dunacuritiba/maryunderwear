@@ -21,6 +21,7 @@ import {
   PACK_LABELS,
   PACK_SIZES,
   PLUS_SIZE_OPTION,
+  PRICE_BY_PACK,
 } from '../data/products'
 import {
   CartItem,
@@ -267,8 +268,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
               <h4 className="mt-4 text-lg font-bold text-white">Sua sacola está vazia</h4>
               <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                Escolha Cotton ou Microfibra • Unidade R$ 16,90 ou pacotes fechados de 3 (R$ 39,90),
-                6 (R$ 69,90) e 12 (R$ 89,90). Cores Branco, Preto e Azul Escuro.
+                Escolha Cotton ou Microfibra • Unidade {PRICE_BY_PACK[1].formattedPackPrice} ou
+                pacotes fechados de 3 ({PRICE_BY_PACK[3].formattedPackPrice}), 6 (
+                {PRICE_BY_PACK[6].formattedPackPrice}) e 12 ({PRICE_BY_PACK[12].formattedPackPrice}
+                ). Cores Branco, Preto e Azul Escuro.
               </p>
               <div className="mt-6 flex flex-col gap-2.5">
                 <LiquidButton variant="primary" onClick={onClose}>

@@ -16,6 +16,7 @@ import {
   formatBRL,
   PACK_LABELS,
   PACK_SIZES,
+  PRICE_BY_PACK,
 } from '../data/products'
 import { PackSize, SaleMode } from '../types/store'
 import { buildWhatsAppSupportUrl, WHATSAPP_DISPLAY } from '../utils/whatsapp'
@@ -41,39 +42,39 @@ const HERO_PREVIEWS: {
     key: 'kit3',
     label: 'Pacote 3 un',
     image: assetUrl('images/kit-3-pacote.jpg'),
-    caption: 'Kit 3 em Pacote Fechado — R$ 39,90',
+    caption: `Kit 3 em Pacote Fechado — ${PRICE_BY_PACK[3].formattedPackPrice}`,
   },
   {
     key: 'kit6',
     label: 'Pacote 6 un',
     image: assetUrl('images/kit-6-pacote.jpg'),
-    caption: 'Kit 6 em Pacote Fechado — R$ 69,90',
+    caption: `Kit 6 em Pacote Fechado — ${PRICE_BY_PACK[6].formattedPackPrice}`,
   },
   {
     key: 'kit12',
     label: 'Pacote 12 un',
     image: assetUrl('images/kit-12-pacote.jpg'),
-    caption: 'Kit 12 em Pacote Fechado — R$ 89,90 (R$ 7,49/un)',
+    caption: `Kit 12 em Pacote Fechado — ${PRICE_BY_PACK[12].formattedPackPrice} (${PRICE_BY_PACK[12].formattedUnitPrice}/un)`,
   },
   {
     key: 'branco',
     label: 'Branco',
     image: assetUrl('images/cueca-branco.jpg'),
-    caption: 'Modelo Basic For Man Branco — Unidade R$ 16,90',
+    caption: `Modelo Basic For Man Branco — Unidade ${PRICE_BY_PACK[1].formattedPackPrice}`,
     isLight: true,
   },
   {
     key: 'preto',
     label: 'Preto',
     image: assetUrl('images/cueca-preto.jpg'),
-    caption: 'Modelo Basic For Man Preto — Unidade R$ 16,90',
+    caption: `Modelo Basic For Man Preto — Unidade ${PRICE_BY_PACK[1].formattedPackPrice}`,
     isLight: true,
   },
   {
     key: 'azul',
     label: 'Azul Escuro',
     image: assetUrl('images/cueca-azul-escuro.jpg'),
-    caption: 'Modelo Basic For Man Azul Escuro — Unidade R$ 16,90',
+    caption: `Modelo Basic For Man Azul Escuro — Unidade ${PRICE_BY_PACK[1].formattedPackPrice}`,
     isLight: true,
   },
 ]
@@ -127,12 +128,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               Na <strong className="font-semibold text-white">Mary Underwear</strong>, você escolhe
               entre <strong className="text-white">Cotton</strong> ou{' '}
               <strong className="text-white">Microfibra</strong> por unidade a{' '}
-              <strong className="text-white">R$ 16,90</strong> ou nos kits em{' '}
-              <strong className="text-sky-200">pacotes fechados</strong> de{' '}
-              <strong className="text-sky-200">3 (R$ 39,90)</strong>,{' '}
-              <strong className="text-sky-200">6 (R$ 69,90)</strong> e{' '}
-              <strong className="text-amber-200">12 un (R$ 89,90)</strong> — nas cores{' '}
-              <strong className="text-white">Branco, Preto e Azul Escuro</strong>.
+              <strong className="text-white">{PRICE_BY_PACK[1].formattedPackPrice}</strong> ou nos
+              kits em <strong className="text-sky-200">pacotes fechados</strong> de{' '}
+              <strong className="text-sky-200">3 ({PRICE_BY_PACK[3].formattedPackPrice})</strong>,{' '}
+              <strong className="text-sky-200">6 ({PRICE_BY_PACK[6].formattedPackPrice})</strong> e{' '}
+              <strong className="text-amber-200">
+                12 un ({PRICE_BY_PACK[12].formattedPackPrice})
+              </strong>{' '}
+              — nas cores <strong className="text-white">Branco, Preto e Azul Escuro</strong>.
             </p>
 
             {/* Primary CTAs */}
@@ -340,8 +343,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     </div>
                     <p className="mt-2 text-[11px] text-slate-300/85">
                       {pack === 1
-                        ? 'R$ 16,90 por unidade avulsa'
-                        : `${formatBRL(pricing.unitPrice)} por cueca`}
+                        ? `${pricing.formattedPackPrice} por unidade avulsa`
+                        : `${pricing.formattedUnitPrice} por cueca`}
                     </p>
                   </LiquidSurface>
                 </button>

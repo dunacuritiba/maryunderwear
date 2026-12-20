@@ -1,4 +1,14 @@
 import {
+  calculatePackPricing,
+  FIXED_PACK_PRICES,
+  formatBRL,
+  PACK_LABELS,
+  PACK_SIZES,
+  PRICE_BY_PACK,
+  PRICE_TABLE_ROWS,
+  UNIT_BASE_PRICE,
+} from '../config/pricing'
+import {
   ColorName,
   ColorOption,
   MaterialType,
@@ -7,12 +17,21 @@ import {
   SizeOption,
 } from '../types/store'
 
+export {
+  calculatePackPricing,
+  FIXED_PACK_PRICES,
+  formatBRL,
+  PACK_LABELS,
+  PACK_SIZES,
+  PRICE_BY_PACK,
+  PRICE_TABLE_ROWS,
+  UNIT_BASE_PRICE,
+}
+
 export function assetUrl(path: string): string {
   const clean = path.replace(/^\/+/, '')
   return `${import.meta.env.BASE_URL}${clean}`
 }
-
-export const PACK_SIZES: PackSize[] = [1, 3, 6, 12]
 
 export const AVAILABLE_MATERIALS: MaterialType[] = ['Cotton', 'Microfibra']
 
@@ -45,42 +64,9 @@ export const AVAILABLE_SIZES: SizeOption[] = [
 
 export const PLUS_SIZE_OPTION: SizeOption = 'Plus Size (sob encomenda)'
 
-export const UNIT_BASE_PRICE = 16.9
-
-export const FIXED_PACK_PRICES: Record<PackSize, number> = {
-  1: 16.9,
-  3: 39.9,
-  6: 69.9,
-  12: 89.9,
-}
-
-export const PACK_LABELS: Record<PackSize, { short: string; full: string }> = {
-  1: { short: '1 un', full: 'Unidade (1 un)' },
-  3: { short: 'Kit 3', full: 'Kit 3 em Pacote Fechado' },
-  6: { short: 'Kit 6', full: 'Kit 6 em Pacote Fechado' },
-  12: { short: 'Kit 12', full: 'Kit 12 em Pacote Fechado' },
-}
-
 export const MATERIAL_DESCRIPTIONS: Record<MaterialType, string> = {
   Cotton: 'Tecido Cotton confortável para o dia a dia, com cós elástico Basic For Man.',
   Microfibra: 'Tecido Microfibra leve e flexível, com cós elástico Basic For Man.',
-}
-
-export function calculatePackPricing(packSize: PackSize) {
-  const packPrice = FIXED_PACK_PRICES[packSize]
-  const rawOriginalTotal = Math.round(UNIT_BASE_PRICE * packSize * 100) / 100
-  const unitPrice = Math.round((packPrice / packSize) * 100) / 100
-  const savings = Math.max(0, Math.round((rawOriginalTotal - packPrice) * 100) / 100)
-  const discountPercent =
-    rawOriginalTotal > 0 ? Math.round((savings / rawOriginalTotal) * 100) : 0
-
-  return {
-    unitPrice,
-    packPrice,
-    rawOriginalTotal,
-    savings,
-    discountPercent,
-  }
 }
 
 export function isValidColor(value: string): value is ColorName {
@@ -101,12 +87,10 @@ export function isValidMaterial(value: string): value is MaterialType {
   return value === 'Cotton' || value === 'Microfibra'
 }
 
-export function formatBRL(value: number): string {
-  return value.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  })
-}
+const p1 = PRICE_BY_PACK[1]
+const p3 = PRICE_BY_PACK[3]
+const p6 = PRICE_BY_PACK[6]
+const p12 = PRICE_BY_PACK[12]
 
 export const PRODUCTS: Product[] = [
   {
@@ -123,8 +107,7 @@ export const PRODUCTS: Product[] = [
     defaultColor: 'Preto',
     badge: 'Cotton',
     featuredPack: 1,
-    description:
-      'Cueca Boxer Basic confeccionada em tecido Cotton, disponível por unidade (R$ 16,90) ou em pacotes fechados de 3, 6 ou 12 unidades.',
+    description: `Cueca Boxer Basic confeccionada em tecido Cotton, disponível por unidade (${p1.formattedPackPrice}) ou em pacotes fechados de 3, 6 ou 12 unidades.`,
     highlights: [
       'Material: Cotton',
       'Cores: Branco, Preto e Azul Escuro',
@@ -147,8 +130,7 @@ export const PRODUCTS: Product[] = [
     defaultColor: 'Azul Escuro',
     badge: 'Microfibra',
     featuredPack: 1,
-    description:
-      'Cueca Boxer Basic confeccionada em tecido Microfibra, disponível por unidade (R$ 16,90) ou em pacotes fechados de 3, 6 ou 12 unidades.',
+    description: `Cueca Boxer Basic confeccionada em tecido Microfibra, disponível por unidade (${p1.formattedPackPrice}) ou em pacotes fechados de 3, 6 ou 12 unidades.`,
     highlights: [
       'Material: Microfibra',
       'Cores: Branco, Preto e Azul Escuro',
@@ -171,11 +153,10 @@ export const PRODUCTS: Product[] = [
     defaultColor: 'Branco',
     badge: 'Cotton / Microfibra',
     featuredPack: 1,
-    description:
-      'Cueca Boxer Basic na cor Branca com cós azul escuro Basic For Man. Disponível em Cotton ou Microfibra, por unidade (R$ 16,90) ou em pacotes fechados de 3, 6 e 12 unidades.',
+    description: `Cueca Boxer Basic na cor Branca com cós azul escuro Basic For Man. Disponível em Cotton ou Microfibra, por unidade (${p1.formattedPackPrice}) ou em pacotes fechados de 3, 6 e 12 unidades.`,
     highlights: [
       'Escolha o material: Cotton ou Microfibra',
-      'Unidade R$ 16,90 ou Kits 3, 6 e 12',
+      `Unidade ${p1.formattedPackPrice} ou Kits 3, 6 e 12`,
       'Enviada em pacote fechado (sem caixa)',
       'Tamanhos: P, M, G, GG e Plus Size (sob encomenda)',
     ],
@@ -184,7 +165,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'kit-3-pacote-fechado',
     name: 'Kit 3 Cuecas',
-    subtitle: 'Pacote fechado com 3 unidades — R$ 39,90 (R$ 13,30 por cueca)',
+    subtitle: `Pacote fechado com 3 unidades — ${p3.formattedPackPrice} (${p3.formattedUnitPrice} por cueca)`,
     category: 'Pacotes Fechados',
     defaultMaterial: 'Cotton',
     allowMaterialSwitch: true,
@@ -193,12 +174,12 @@ export const PRODUCTS: Product[] = [
     image: assetUrl('images/kit-3-pacote.jpg'),
     useColorImage: false,
     defaultColor: 'Preto',
-    badge: 'Kit 3 • R$ 39,90',
+    badge: `Kit 3 • ${p3.formattedPackPrice}`,
     featuredPack: 3,
     description:
       'Kit com 3 cuecas Boxer Basic em pacote fechado (não acompanha caixa). Escolha o tecido Cotton ou Microfibra, a cor e o tamanho.',
     highlights: [
-      'Kit 3 por R$ 39,90 (R$ 13,30 por unidade)',
+      `Kit 3 por ${p3.formattedPackPrice} (${p3.formattedUnitPrice} por unidade)`,
       'Pacote fechado (sem caixa)',
       'Disponível em Cotton ou Microfibra',
       'Cores Branco, Preto e Azul Escuro • P ao GG + Plus Size',
@@ -208,7 +189,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'kit-6-pacote-fechado',
     name: 'Kit 6 Cuecas',
-    subtitle: 'Pacote fechado com 6 unidades — R$ 69,90 (R$ 11,65 por cueca)',
+    subtitle: `Pacote fechado com 6 unidades — ${p6.formattedPackPrice} (${p6.formattedUnitPrice} por cueca)`,
     category: 'Pacotes Fechados',
     defaultMaterial: 'Microfibra',
     allowMaterialSwitch: true,
@@ -217,12 +198,12 @@ export const PRODUCTS: Product[] = [
     image: assetUrl('images/kit-6-pacote.jpg'),
     useColorImage: false,
     defaultColor: 'Azul Escuro',
-    badge: 'Kit 6 • R$ 69,90',
+    badge: `Kit 6 • ${p6.formattedPackPrice}`,
     featuredPack: 6,
     description:
       'Kit com 6 cuecas Boxer Basic em pacote fechado (não acompanha caixa). Escolha entre Cotton ou Microfibra nas cores Branco, Preto ou Azul Escuro.',
     highlights: [
-      'Kit 6 por R$ 69,90 (R$ 11,65 por unidade)',
+      `Kit 6 por ${p6.formattedPackPrice} (${p6.formattedUnitPrice} por unidade)`,
       'Pacote fechado (sem caixa)',
       'Disponível em Cotton ou Microfibra',
       'Cores Branco, Preto e Azul Escuro • P ao GG + Plus Size',
@@ -232,7 +213,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'kit-12-pacote-fechado',
     name: 'Kit 12 Cuecas',
-    subtitle: 'Pacote fechado com 12 unidades — R$ 89,90 (R$ 7,49 por cueca)',
+    subtitle: `Pacote fechado com 12 unidades — ${p12.formattedPackPrice} (${p12.formattedUnitPrice} por cueca)`,
     category: 'Pacotes Fechados',
     defaultMaterial: 'Cotton',
     allowMaterialSwitch: true,
@@ -241,12 +222,12 @@ export const PRODUCTS: Product[] = [
     image: assetUrl('images/kit-12-pacote.jpg'),
     useColorImage: false,
     defaultColor: 'Preto',
-    badge: 'Kit 12 • R$ 89,90',
+    badge: `Kit 12 • ${p12.formattedPackPrice}`,
     featuredPack: 12,
     description:
       'Kit com 12 cuecas Boxer Basic em pacote fechado (não acompanha caixa). Ideal para compras no varejo ou atacado em Cotton ou Microfibra.',
     highlights: [
-      'Kit 12 por R$ 89,90 (R$ 7,49 por unidade)',
+      `Kit 12 por ${p12.formattedPackPrice} (${p12.formattedUnitPrice} por unidade)`,
       'Pacote fechado (sem caixa)',
       'Disponível em Cotton ou Microfibra',
       'Varejo e Atacado • P ao GG + Plus Size (sob encomenda)',

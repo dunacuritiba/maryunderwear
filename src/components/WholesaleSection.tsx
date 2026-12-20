@@ -6,7 +6,13 @@ import {
   CheckCircle2,
   MessageCircle,
 } from 'lucide-react'
-import { calculatePackPricing, formatBRL, PACK_LABELS, PACK_SIZES } from '../data/products'
+import {
+  calculatePackPricing,
+  formatBRL,
+  PACK_LABELS,
+  PACK_SIZES,
+  PRICE_BY_PACK,
+} from '../data/products'
 import { SaleMode } from '../types/store'
 import { buildWhatsAppSupportUrl, WHATSAPP_DISPLAY } from '../utils/whatsapp'
 import { LiquidButton, LiquidSurface } from './ui/LiquidGlassUI'
@@ -94,7 +100,8 @@ export const WholesaleSection: React.FC<WholesaleSectionProps> = ({
                   </p>
                   {calc.savings > 0 && (
                     <p className="mt-0.5 text-xs text-emerald-300">
-                      Economia de {formatBRL(calc.savings)} em relação à unidade (R$ 16,90)
+                      Economia de {formatBRL(calc.savings)} em relação à unidade (
+                      {PRICE_BY_PACK[1].formattedPackPrice})
                     </p>
                   )}
                 </div>
