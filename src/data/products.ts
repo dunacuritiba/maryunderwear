@@ -49,9 +49,9 @@ export const UNIT_BASE_PRICE = 16.9
 
 export const FIXED_PACK_PRICES: Record<PackSize, number> = {
   1: 16.9,
-  3: 49.9,
-  6: 89.9,
-  12: 169.9,
+  3: 39.9,
+  6: 69.9,
+  12: 89.9,
 }
 
 export const PACK_LABELS: Record<PackSize, { short: string; full: string }> = {
@@ -184,7 +184,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'kit-3-pacote-fechado',
     name: 'Kit 3 Cuecas',
-    subtitle: 'Pacote fechado com 3 unidades — R$ 49,90 (Cotton ou Microfibra)',
+    subtitle: 'Pacote fechado com 3 unidades — R$ 39,90 (R$ 13,30 por cueca)',
     category: 'Pacotes Fechados',
     defaultMaterial: 'Cotton',
     allowMaterialSwitch: true,
@@ -193,12 +193,12 @@ export const PRODUCTS: Product[] = [
     image: assetUrl('images/kit-3-pacote.jpg'),
     useColorImage: false,
     defaultColor: 'Preto',
-    badge: 'Kit 3 • R$ 49,90',
+    badge: 'Kit 3 • R$ 39,90',
     featuredPack: 3,
     description:
       'Kit com 3 cuecas Boxer Basic em pacote fechado (não acompanha caixa). Escolha o tecido Cotton ou Microfibra, a cor e o tamanho.',
     highlights: [
-      'Kit 3 por R$ 49,90 (R$ 16,63 por unidade)',
+      'Kit 3 por R$ 39,90 (R$ 13,30 por unidade)',
       'Pacote fechado (sem caixa)',
       'Disponível em Cotton ou Microfibra',
       'Cores Branco, Preto e Azul Escuro • P ao GG + Plus Size',
@@ -208,7 +208,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'kit-6-pacote-fechado',
     name: 'Kit 6 Cuecas',
-    subtitle: 'Pacote fechado com 6 unidades — R$ 89,90 (R$ 14,98 por cueca)',
+    subtitle: 'Pacote fechado com 6 unidades — R$ 69,90 (R$ 11,65 por cueca)',
     category: 'Pacotes Fechados',
     defaultMaterial: 'Microfibra',
     allowMaterialSwitch: true,
@@ -217,12 +217,12 @@ export const PRODUCTS: Product[] = [
     image: assetUrl('images/kit-6-pacote.jpg'),
     useColorImage: false,
     defaultColor: 'Azul Escuro',
-    badge: 'Kit 6 • R$ 89,90',
+    badge: 'Kit 6 • R$ 69,90',
     featuredPack: 6,
     description:
       'Kit com 6 cuecas Boxer Basic em pacote fechado (não acompanha caixa). Escolha entre Cotton ou Microfibra nas cores Branco, Preto ou Azul Escuro.',
     highlights: [
-      'Kit 6 por R$ 89,90 (economia de R$ 11,50)',
+      'Kit 6 por R$ 69,90 (R$ 11,65 por unidade)',
       'Pacote fechado (sem caixa)',
       'Disponível em Cotton ou Microfibra',
       'Cores Branco, Preto e Azul Escuro • P ao GG + Plus Size',
@@ -232,7 +232,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'kit-12-pacote-fechado',
     name: 'Kit 12 Cuecas',
-    subtitle: 'Pacote fechado com 12 unidades — R$ 169,90 (R$ 14,16 por cueca)',
+    subtitle: 'Pacote fechado com 12 unidades — R$ 89,90 (R$ 7,49 por cueca)',
     category: 'Pacotes Fechados',
     defaultMaterial: 'Cotton',
     allowMaterialSwitch: true,
@@ -241,12 +241,12 @@ export const PRODUCTS: Product[] = [
     image: assetUrl('images/kit-12-pacote.jpg'),
     useColorImage: false,
     defaultColor: 'Preto',
-    badge: 'Kit 12 • R$ 169,90',
+    badge: 'Kit 12 • R$ 89,90',
     featuredPack: 12,
     description:
       'Kit com 12 cuecas Boxer Basic em pacote fechado (não acompanha caixa). Ideal para compras no varejo ou atacado em Cotton ou Microfibra.',
     highlights: [
-      'Kit 12 por R$ 169,90 (R$ 14,16 por unidade)',
+      'Kit 12 por R$ 89,90 (R$ 7,49 por unidade)',
       'Pacote fechado (sem caixa)',
       'Disponível em Cotton ou Microfibra',
       'Varejo e Atacado • P ao GG + Plus Size (sob encomenda)',

@@ -142,15 +142,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>
                 <strong className="text-white">Tabela Oficial:</strong> Unidade{' '}
                 <strong className="text-sky-200">R$ 16,90</strong> • Kit 3{' '}
-                <strong className="text-sky-200">R$ 49,90</strong> • Kit 6{' '}
-                <strong className="text-sky-200">R$ 89,90</strong> • Kit 12{' '}
-                <strong className="text-sky-200">R$ 169,90</strong>
+                <strong className="text-sky-200">R$ 39,90</strong> • Kit 6{' '}
+                <strong className="text-sky-200">R$ 69,90</strong> • Kit 12{' '}
+                <strong className="text-sky-200">R$ 89,90</strong>
               </span>
             ) : (
               <span>
                 <strong className="text-amber-200">Modo Atacado:</strong> Pacotes fechados de 3, 6 e
                 12 unidades • Kit 12 por{' '}
-                <strong className="text-amber-200">R$ 169,90 (R$ 14,16/un)</strong> • Plus Size sob
+                <strong className="text-amber-200">R$ 89,90 (R$ 7,49/un)</strong> • Plus Size sob
                 encomenda
               </span>
             )}

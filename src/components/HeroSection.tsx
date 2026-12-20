@@ -41,19 +41,19 @@ const HERO_PREVIEWS: {
     key: 'kit3',
     label: 'Pacote 3 un',
     image: assetUrl('images/kit-3-pacote.jpg'),
-    caption: 'Kit 3 em Pacote Fechado — R$ 49,90',
+    caption: 'Kit 3 em Pacote Fechado — R$ 39,90',
   },
   {
     key: 'kit6',
     label: 'Pacote 6 un',
     image: assetUrl('images/kit-6-pacote.jpg'),
-    caption: 'Kit 6 em Pacote Fechado — R$ 89,90',
+    caption: 'Kit 6 em Pacote Fechado — R$ 69,90',
   },
   {
     key: 'kit12',
     label: 'Pacote 12 un',
     image: assetUrl('images/kit-12-pacote.jpg'),
-    caption: 'Kit 12 em Pacote Fechado — R$ 169,90 (R$ 14,16/un)',
+    caption: 'Kit 12 em Pacote Fechado — R$ 89,90 (R$ 7,49/un)',
   },
   {
     key: 'branco',
@@ -129,9 +129,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <strong className="text-white">Microfibra</strong> por unidade a{' '}
               <strong className="text-white">R$ 16,90</strong> ou nos kits em{' '}
               <strong className="text-sky-200">pacotes fechados</strong> de{' '}
-              <strong className="text-sky-200">3 (R$ 49,90)</strong>,{' '}
-              <strong className="text-sky-200">6 (R$ 89,90)</strong> e{' '}
-              <strong className="text-amber-200">12 un (R$ 169,90)</strong> — nas cores{' '}
+              <strong className="text-sky-200">3 (R$ 39,90)</strong>,{' '}
+              <strong className="text-sky-200">6 (R$ 69,90)</strong> e{' '}
+              <strong className="text-amber-200">12 un (R$ 89,90)</strong> — nas cores{' '}
               <strong className="text-white">Branco, Preto e Azul Escuro</strong>.
             </p>
 

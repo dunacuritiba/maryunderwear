@@ -48,17 +48,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenOrderLookup }) => {
                 </li>
                 <li>
                   <a href="#catalogo" className="hover:text-white">
-                    Kit 3 (Pacote Fechado) — R$ 49,90
+                    Kit 3 (Pacote Fechado) — R$ 39,90
                   </a>
                 </li>
                 <li>
                   <a href="#catalogo" className="hover:text-white">
-                    Kit 6 (Pacote Fechado) — R$ 89,90
+                    Kit 6 (Pacote Fechado) — R$ 69,90
                   </a>
                 </li>
                 <li>
                   <a href="#catalogo" className="hover:text-white">
-                    Kit 12 (Pacote Fechado) — R$ 169,90
+                    Kit 12 (Pacote Fechado) — R$ 89,90
                   </a>
                 </li>
               </ul>
